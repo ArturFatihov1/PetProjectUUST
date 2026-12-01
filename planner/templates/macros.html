@@ -1,0 +1,81 @@
+{# Общие макросы интерфейса: теги, карточка события, поля формы, пагинация. #}
+
+{% macro tag_pill(tag) -%}
+<a class="tag-pill" href="{{ url_for('web_index') }}?tag={{ tag|urlencode }}">#{{ tag }}</a>
+{%- endmacro %}
+
+{% macro tag_row(tags) -%}
+{% if tags %}
+<div class="tag-row">
+    {% for tag in tags %}{{ tag_pill(tag) }}{% endfor %}
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro event_card(event) -%}
+<article class="event-card">
+    <a class="event-cover" href="{{ url_for('web_event_detail', event_id=event.id) }}"
+       aria-label="{{ event.title }}">
+        <span class="event-cover__fallback">{{ event.title[:1]|upper }}</span>
+        {% if event.image %}
+        <img src="{{ event.image }}" alt="" loading="lazy" onerror="this.remove()">
+        {% endif %}
+        <span class="event-cover__place">{{ event.location }}</span>
+    </a>
+    <div class="event-card__body">
+        {{ tag_row(event.tags) }}
+        <h2 class="event-card__title">
+            <a href="{{ url_for('web_event_detail', event_id=event.id) }}">{{ event.title }}</a>
+        </h2>
+        <p class="event-card__text">{{ event.description|truncate(148, True, '…') }}</p>
+        <div class="event-card__footer">
+            <time datetime="{{ event.created_at.isoformat() }}">{{ event.created_at|datefmt }}</time>
+            <a class="event-card__link" href="{{ url_for('web_event_detail', event_id=event.id) }}">
+                Подробнее <span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </div>
+</article>
+{%- endmacro %}
+
+{% macro field(name, label, value='', error=None, type='text', placeholder='', help='', required=False, rows=5) -%}
+<div class="form-field {% if error %}has-error{% endif %}">
+    <label for="{{ name }}">{{ label }}{% if required %}<span class="required" aria-hidden="true">*</span>{% endif %}</label>
+    {% if type == 'textarea' %}
+    <textarea id="{{ name }}" name="{{ name }}" rows="{{ rows }}" placeholder="{{ placeholder }}"
+              {% if required %}required{% endif %}>{{ value }}</textarea>
+    {% else %}
+    <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value }}"
+           placeholder="{{ placeholder }}" {% if required %}required{% endif %}>
+    {% endif %}
+    {% if help %}<div class="form-help">{{ help }}</div>{% endif %}
+    {% if error %}<div class="form-error">{{ error }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro pagination(page, pages, tag='', search='') -%}
+{% if pages > 1 %}
+{% set suffix %}{% if tag %}&tag={{ tag|urlencode }}{% endif %}{% if search %}&search={{ search|urlencode }}{% endif %}{% endset %}
+<nav class="pagination" aria-label="Страницы списка событий">
+    {% if page > 1 %}
+    <a class="page-link" href="{{ url_for('web_index') }}?page={{ page - 1 }}{{ suffix }}">← Назад</a>
+    {% else %}
+    <span class="page-link disabled">← Назад</span>
+    {% endif %}
+    <div class="page-numbers">
+        {% for number in range(1, pages + 1) %}
+            {% if number == page %}
+            <span class="page-number active" aria-current="page">{{ number }}</span>
+            {% else %}
+            <a class="page-number" href="{{ url_for('web_index') }}?page={{ number }}{{ suffix }}">{{ number }}</a>
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% if page < pages %}
+    <a class="page-link" href="{{ url_for('web_index') }}?page={{ page + 1 }}{{ suffix }}">Вперёд →</a>
+    {% else %}
+    <span class="page-link disabled">Вперёд →</span>
+    {% endif %}
+</nav>
+{% endif %}
+{%- endmacro %}

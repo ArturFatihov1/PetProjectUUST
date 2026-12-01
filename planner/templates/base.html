@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Planner — планировщик событий на FastAPI и Jinja2">
+    <title>{% block title %}Planner{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%234f46e5'/><text x='32' y='45' font-size='38' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}">
+</head>
+<body>
+<div class="page-shell">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="{{ url_for('web_index') }}">
+                    <span class="brand-mark">P</span>
+                    <span class="brand-text">Planner</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false"
+                        aria-label="Переключить навигацию">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link {% if active_page == 'events' %}active{% endif %}"
+                               href="{{ url_for('web_index') }}">События</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if active_page == 'create' %}active{% endif %}"
+                               href="{{ url_for('web_event_new') }}">Новое событие</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">API</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/docs">Swagger</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container page-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>Planner · практическая работа №10</span>
+            <span>FastAPI · Jinja2 · MongoDB</span>
+        </div>
+    </footer>
+</div>
+
+<script src="{{ url_for('static', path='vendor/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', path='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
