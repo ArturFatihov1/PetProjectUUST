@@ -1,0 +1,18 @@
+"""Общие перечисления предметной области PetCare."""
+
+ROLES = ("owner", "executor", "support", "admin")
+USER_STATUSES = ("active", "warned", "blocked")
+VERIFICATION_STATUSES = ("pending", "approved", "rejected")
+DOCUMENT_TYPES = ("passport", "certificate")
+MODERATION_ACTIONS = ("warning", "block")
+CATALOG_STATUSES = ("active", "archive")
+EXECUTOR_SERVICE_STATUSES = ("moderation", "active", "archive")
+ORDER_STATUSES = ("created", "paid", "in_work", "completed", "cancelled")
+PAYMENT_STATUSES = ("created", "succeeded", "failed")
+REFUND_TYPES = ("full", "partial")
+REFUND_STATUSES = ("created", "executed")
+WITHDRAWAL_STATUSES = ("created", "completed")
+BALANCE_TYPES = ("accrual", "hold", "payout")
+TICKET_CATEGORIES = ("refund", "dispute", "other")
+TICKET_STATUSES = ("new", "in_work", "overdue", "resolved")
+DECISION_TYPES = ("full_refund", "partial_refund", "rejection", "escalation")

@@ -1,0 +1,5 @@
+/* PetCare · практика 7 · единая точка подключения стилей */
+@import url("base.css");
+@import url("components.css");
+@import url("pages.css");
+@import url("responsive.css");

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetCare — очередь обращений техподдержки</title>
+  <meta name="description" content="Очередь обращений, споры и возвраты — экран техподдержки PetCare.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="support">
+  <div class="shell">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="support.html" aria-label="PetCare — рабочее место поддержки">
+          <span class="brand__mark"><i class="icon i-paw" aria-hidden="true"></i></span>
+          <span class="brand__text">
+            <span class="brand__name">PetCare</span>
+            <span class="brand__sub">уход за питомцами</span>
+          </span>
+        </a>
+        <nav class="top-nav" aria-label="Фильтры очереди">
+          <a href="#queue" data-support-filter="all" class="is-active">Очередь</a>
+          <a href="#queue" data-support-filter="dispute">Споры</a>
+          <a href="#queue" data-support-filter="refund">Возвраты</a>
+        </nav>
+        <div class="header-actions">
+          <div class="dropdown" data-dropdown>
+            <button class="icon-btn" type="button" data-dropdown-trigger aria-label="Уведомления" aria-expanded="false">
+              <i class="icon i-bell" aria-hidden="true"></i>
+              <span class="badge-count">2</span>
+            </button>
+            <div class="dropdown__panel" hidden>
+              <div class="dropdown__head"><span>Уведомления</span><span>2 новых</span></div>
+              <div class="notif"><span class="notif__icon"><i class="icon i-alert" aria-hidden="true"></i></span><div><div class="notif__title">Спор T-339 просрочен</div><div class="notif__text">Нет решения 2 дня, до автоматической эскалации — 3 дня.</div><div class="notif__time">12 минут назад</div></div></div>
+              <div class="notif"><span class="notif__icon"><i class="icon i-card" aria-hidden="true"></i></span><div><div class="notif__title">Возврат T-337</div><div class="notif__text">Двойное списание, требуется проверка шлюза.</div><div class="notif__time">сегодня, 12:20</div></div></div>
+            </div>
+          </div>
+          <div class="user-chip">
+            <span class="avatar avatar--violet">ТП</span>
+            <span class="user-chip__text"><span class="user-chip__name">Служба поддержки</span><span class="user-chip__role">Техподдержка</span></span>
+          </div>
+          <a class="icon-btn" href="index.html" data-logout aria-label="Выйти"><i class="icon i-logout" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <main class="main main--full">
+        <section class="view tint-rose is-active" aria-labelledby="queue-title">
+          <div class="view-head">
+            <div>
+              <div class="eyebrow">Б4 · Решение проблем · Ф13, Ф14</div>
+              <h1 id="queue-title">Очередь обращений</h1>
+              <p>Все обращения, споры и возвраты в одном месте. Выберите строку, изучите переписку и зафиксируйте решение — стороны получат уведомление.</p>
+            </div>
+            <div class="view-head__actions">
+              <span class="chip chip--rose"><i class="icon i-alert" aria-hidden="true"></i> Просрочено: 2</span>
+              <span class="chip chip--stone">Всего: 24</span>
+            </div>
+          </div>
+
+          <div class="filter-row" aria-label="Фильтры очереди">
+            <button class="chip chip--button is-active" type="button" data-support-filter="all">Все · <span class="count">24</span></button>
+            <button class="chip chip--button" type="button" data-support-filter="new">Новые · 8</button>
+            <button class="chip chip--button" type="button" data-support-filter="dispute">Споры · 5</button>
+            <button class="chip chip--button" type="button" data-support-filter="refund">Возвраты · 3</button>
+            <button class="chip chip--button" type="button" data-support-filter="overdue">Просрочено · 2</button>
+            <span class="toolbar__spacer"></span>
+            <span class="small muted">Автообновление каждые 30 секунд (демо: выключено)</span>
+          </div>
+
+          <div class="queue-layout">
+            <div class="panel queue-card">
+              <div class="panel__head">
+                <div><h2>Обращения</h2><p>Сортировка: сначала новые и просроченные</p></div>
+                <div class="search" style="max-width:230px">
+                  <i class="icon i-search" aria-hidden="true"></i>
+                  <input class="input" id="queue-search" type="search" placeholder="Поиск по ID…" aria-label="Поиск по ID обращения">
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr><th>ID</th><th>Тип</th><th>Тема</th><th>Заказ</th><th>Приоритет</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr data-case-id="T-341" data-type="dispute" data-state="new" class="is-selected">
+                      <td class="cell-main">T-341</td>
+                      <td><span class="badge badge--problem">Спор</span></td>
+                      <td><span class="cell-main">Исполнитель не пришёл</span><div class="cell-sub">Анна Ф. · создано 12 минут назад</div></td>
+                      <td>№128</td>
+                      <td><span class="badge badge--high priority-badge">Высокий</span></td>
+                    </tr>
+                    <tr data-case-id="T-340" data-type="refund" data-state="overdue">
+                      <td class="cell-main">T-340</td>
+                      <td><span class="badge badge--wait">Возврат</span></td>
+                      <td><span class="cell-main">Отмена по болезни питомца</span><div class="cell-sub">Мария К. · 2 дня без решения</div></td>
+                      <td>№121</td>
+                      <td><span class="badge badge--medium priority-badge">Средний</span></td>
+                    </tr>
+                    <tr data-case-id="T-339" data-type="dispute" data-state="overdue">
+                      <td class="cell-main">T-339</td>
+                      <td><span class="badge badge--problem">Спор</span></td>
+                      <td><span class="cell-main">Повреждена клетка-переноска</span><div class="cell-sub">Анна Ф. · 14:31</div></td>
+                      <td>№118</td>
+                      <td><span class="badge badge--high priority-badge">Высокий</span></td>
+                    </tr>
+                    <tr data-case-id="T-338" data-type="question" data-state="new">
+                      <td class="cell-main">T-338</td>
+                      <td><span class="badge badge--work">Вопрос</span></td>
+                      <td><span class="cell-main">Как добавить второго питомца?</span><div class="cell-sub">Мария К. · 13:58</div></td>
+                      <td>—</td>
+                      <td><span class="badge badge--medium priority-badge">Средний</span></td>
+                    </tr>
+                    <tr data-case-id="T-337" data-type="refund" data-state="new">
+                      <td class="cell-main">T-337</td>
+                      <td><span class="badge badge--wait">Возврат</span></td>
+                      <td><span class="cell-main">Двойное списание оплаты</span><div class="cell-sub">Игорь И. · 12:20</div></td>
+                      <td>№115</td>
+                      <td><span class="badge badge--high priority-badge">Высокий</span></td>
+                    </tr>
+                    <tr data-case-id="T-336" data-type="question" data-state="work">
+                      <td class="cell-main">T-336</td>
+                      <td><span class="badge badge--work">Вопрос</span></td>
+                      <td><span class="cell-main">Изменить адрес выгула</span><div class="cell-sub">Ольга Т. · 11:05</div></td>
+                      <td>№112</td>
+                      <td><span class="badge badge--low priority-badge">Низкий</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="panel__foot">Показано 6 из 24 · фильтры-чипы переключают список обращений (Б4.1). Выбранная строка открывается в карточке справа (Ф14).</div>
+            </div>
+
+            <div class="side-stack">
+              <div class="panel case-panel">
+                <div class="panel__body" style="display:flex;flex-direction:column;gap:11px">
+                  <div class="case-head">
+                    <div>
+                      <h2 id="case-title">Спор T-339 · заказ №118</h2>
+                      <p id="case-sub">Владелец: Анна Ф. · Исполнитель: Марат С. · повреждена клетка-переноска</p>
+                    </div>
+                    <span class="badge badge--problem" id="case-status">Открыт</span>
+                  </div>
+                  <div class="case-parties" id="case-parties"></div>
+                  <div class="thread" id="case-thread" aria-label="Переписка по обращению"></div>
+                  <div class="reply-box">
+                    <textarea class="textarea" id="case-reply" placeholder="Введите ответ…" aria-label="Ответ по обращению"></textarea>
+                    <button class="btn btn--primary btn--sm" type="button" id="case-reply-btn">Ответить</button>
+                  </div>
+                  <div class="small muted">Ответ видят обе стороны; вложения — фото (Б4.4).</div>
+                </div>
+              </div>
+
+              <div class="panel decision-panel">
+                <div class="panel__head">
+                  <div><h2>Панель решения</h2><p>Возврат или отказ по обращению · Б4.2, Б4.3, Б4.5</p></div>
+                  <span class="badge badge--wait" id="case-priority">Высокий</span>
+                </div>
+                <div class="panel__body" style="display:flex;flex-direction:column;gap:11px">
+                  <div class="decision-options">
+                    <label class="decision-option is-checked">
+                      <input type="radio" name="decision" value="full" checked>
+                      <span><strong>Полный возврат — 1 050 ₽</strong><small>Сумма заказа вернётся на карту владельца</small></span>
+                    </label>
+                    <label class="decision-option">
+                      <input type="radio" name="decision" value="partial">
+                      <span><strong>Частичный возврат</strong><small>Укажите сумму компенсации</small></span>
+                    </label>
+                    <label class="decision-option">
+                      <input type="radio" name="decision" value="refuse">
+                      <span><strong>Отказ по обращению</strong><small>С обязательным комментарием для сторон</small></span>
+                    </label>
+                  </div>
+                  <div class="field">
+                    <label for="case-amount">Сумма, ₽</label>
+                    <input class="input" id="case-amount" type="number" min="0" step="1" value="1050" disabled>
+                  </div>
+                  <div class="field">
+                    <label for="case-comment">Комментарий к решению</label>
+                    <textarea class="textarea" id="case-comment" placeholder="Решение фиксируется в истории обращения (Б4.3)…"></textarea>
+                  </div>
+                  <div class="row">
+                    <button class="btn btn--primary" type="button" id="case-apply">Применить решение</button>
+                    <button class="btn btn--secondary" type="button" id="case-escalate">Эскалировать</button>
+                  </div>
+                  <div class="queue-note"><strong>Возврат</strong> — через платёжный шлюз (Б6.1); уведомления сторонам — Б6.4. Спор старше 5 дней эскалируется автоматически (Б4.5).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="statusbar" id="statusbar" data-state="success" role="status" aria-live="polite">
+    <div class="statusbar__inner">
+      <span class="statusbar__label">Статусная строка · Б6.5</span>
+      <span class="statusbar__dot" aria-hidden="true"></span>
+      <span class="statusbar__msg" id="status-message">Готово: 24 обращения, 2 просрочено. Открыт спор T-339.</span>
+      <div class="statusbar__actions">
+        <button type="button" data-status-retry>Повторить</button>
+        <button type="button" class="statusbar__close" data-status-close aria-label="Скрыть статусную строку"><i class="icon i-x" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetCare — кабинет исполнителя</title>
+  <meta name="description" content="Лента заказов, услуги, баланс и верификация — экран исполнителя PetCare.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="executor">
+  <div class="shell">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="executor.html" aria-label="PetCare — кабинет исполнителя">
+          <span class="brand__mark"><i class="icon i-paw" aria-hidden="true"></i></span>
+          <span class="brand__text">
+            <span class="brand__name">PetCare</span>
+            <span class="brand__sub">уход за питомцами</span>
+          </span>
+        </a>
+        <nav class="top-nav" aria-label="Основная навигация">
+          <a href="#feed" data-view-link="feed" class="is-active">Лента заказов</a>
+          <a href="#services" data-view-link="services">Мои услуги</a>
+          <a href="#balance" data-view-link="balance">Баланс</a>
+          <a href="#support" data-view-link="support">Поддержка</a>
+        </nav>
+        <div class="header-actions">
+          <div class="dropdown" data-dropdown>
+            <button class="icon-btn" type="button" data-dropdown-trigger aria-label="Уведомления" aria-expanded="false">
+              <i class="icon i-bell" aria-hidden="true"></i>
+              <span class="badge-count">3</span>
+            </button>
+            <div class="dropdown__panel" hidden>
+              <div class="dropdown__head"><span>Уведомления</span><span>3 новых</span></div>
+              <div class="notif"><span class="notif__icon"><i class="icon i-check" aria-hidden="true"></i></span><div><div class="notif__title">Новый оплаченный заказ №128</div><div class="notif__text">Выгул: хаски Чипси, ул. Ленина, 15, сегодня 14:00–16:00.</div><div class="notif__time">5 минут назад</div></div></div>
+              <div class="notif"><span class="notif__icon"><i class="icon i-shield" aria-hidden="true"></i></span><div><div class="notif__title">Документы приняты</div><div class="notif__text">Проверка паспорта и сертификата — 1–3 рабочих дня.</div><div class="notif__time">сегодня, 09:10</div></div></div>
+              <div class="notif"><span class="notif__icon"><i class="icon i-wallet" aria-hidden="true"></i></span><div><div class="notif__title">Выплата 8 200 ₽</div><div class="notif__text">Зачислена на карту •••• 4242.</div><div class="notif__time">01.10.2026</div></div></div>
+            </div>
+          </div>
+          <button class="user-chip" type="button" data-open="#profile-modal" aria-label="Открыть профиль">
+            <span class="avatar avatar--green">МС</span>
+            <span class="user-chip__text"><span class="user-chip__name">Марат С.</span><span class="user-chip__role">Исполнитель</span></span>
+            <i class="icon i-chevron" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="sidebar" aria-label="Меню исполнителя">
+        <div class="sidebar__profile">
+          <span class="avatar avatar--lg avatar--green">МС</span>
+          <div class="grow">
+            <div class="sidebar__name">Марат С.</div>
+            <div class="sidebar__role">Исполнитель · с 11.2024</div>
+          </div>
+        </div>
+        <button class="verification-strip" type="button" data-open="#verify-modal" aria-label="Открыть верификацию">
+          <i class="icon i-shield" aria-hidden="true"></i>
+          <span>Верификация: на проверке<br><strong>документы отправлены 14.10</strong></span>
+        </button>
+        <nav class="side-nav" aria-label="Разделы кабинета">
+          <a href="#feed" data-view-link="feed" class="is-active"><i class="icon i-file" aria-hidden="true"></i> Лента заказов <span class="fn">Ф10</span></a>
+          <a href="#services" data-view-link="services"><i class="icon i-paw" aria-hidden="true"></i> Мои услуги <span class="fn">Ф9</span></a>
+          <a href="#balance" data-view-link="balance"><i class="icon i-wallet" aria-hidden="true"></i> Баланс <span class="fn">Ф12</span></a>
+          <a href="#support" data-view-link="support"><i class="icon i-chat" aria-hidden="true"></i> Поддержка <span class="fn">Ф7</span></a>
+        </nav>
+        <div class="side-note side-note--green">
+          <strong>Доступно к выводу</strong>
+          12 400 ₽ · <a href="#balance" data-view-link="balance">к выплатам</a>
+        </div>
+        <div class="sidebar__footer">
+          <a href="#" data-open="#profile-modal"><i class="icon i-user" aria-hidden="true"></i> Профиль</a>
+          <a href="index.html" data-logout><i class="icon i-logout" aria-hidden="true"></i> Выход</a>
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- ЛЕНТА ЗАКАЗОВ -->
+        <section class="view tint-green is-active" data-view="feed" aria-labelledby="feed-title">
+          <div class="view-head">
+            <div>
+              <div class="eyebrow">Б2 · Работа с заказами · Ф10</div>
+              <h1 id="feed-title">Лента заказов</h1>
+              <p>Оплаченные заказы в ваших районах. Принимайте заказ, выполняйте его и отмечайте завершение — оплата зачислится на баланс.</p>
+            </div>
+            <div class="view-head__actions">
+              <button class="btn btn--secondary" type="button" data-open="#verify-modal"><i class="icon i-shield" aria-hidden="true"></i> Верификация</button>
+            </div>
+          </div>
+
+          <div class="toolbar" role="search" aria-label="Фильтры ленты">
+            <div class="search">
+              <i class="icon i-search" aria-hidden="true"></i>
+              <input class="input" type="search" placeholder="Поиск по заказу, питомцу, адресу…" aria-label="Поиск по заказам">
+            </div>
+            <select class="select" aria-label="Район"><option>Район</option><option>Ленинский</option><option>Кировский</option></select>
+            <select class="select" aria-label="Услуга"><option>Услуга</option><option>Выгул</option><option>Груминг</option><option>Ветпомощь</option></select>
+            <select class="select" aria-label="Дата"><option>Дата</option><option>Сегодня</option><option>Завтра</option></select>
+            <label class="switch"><input type="checkbox"> Только срочные</label>
+            <label class="switch"><input type="checkbox" checked> Мои районы</label>
+          </div>
+
+          <div class="active-order" id="active-order">
+            <div class="active-order__head">
+              <div>
+                <h3>Активный заказ №<span data-active-order-id>128</span></h3>
+                <p>Выгул собаки · Чипси · сегодня 14:00–16:00 · ул. Ленина, 15</p>
+              </div>
+              <span class="badge badge--work" id="active-order-status">В работе</span>
+            </div>
+            <div class="steps" aria-label="Статус активного заказа">
+              <div class="step is-done">Принят</div>
+              <div class="step is-current">В пути</div>
+              <div class="step">Выполнен</div>
+            </div>
+            <div class="active-order__foot">
+              <button class="btn btn--green" type="button" id="complete-order"><i class="icon i-check" aria-hidden="true"></i> Отметить выполнение</button>
+            </div>
+          </div>
+
+          <div class="feed-list">
+            <article class="feed-card">
+              <span class="avatar feed-card__avatar avatar--amber">АФ</span>
+              <div class="feed-card__main">
+                <div class="feed-card__title">Выгул: хаски Чипси, 2 часа <span class="badge badge--work">Срочный</span></div>
+                <div class="feed-card__meta">
+                  <span><i class="icon i-pin" aria-hidden="true"></i> ул. Ленина, 15 · сегодня 14:00–16:00 · №128</span>
+                  <span><i class="icon i-user" aria-hidden="true"></i> Анна Ф.</span>
+                </div>
+              </div>
+              <div class="feed-card__side">
+                <span class="feed-card__price">1 000 ₽</span>
+                <div class="feed-card__actions">
+                  <button class="btn btn--secondary btn--sm" type="button" data-feed-detail data-detail-id="№128" data-detail-title="Выгул: хаски Чипси, 2 часа" data-detail-meta="ул. Ленина, 15 · сегодня 14:00–16:00" data-detail-price="1 000 ₽" data-detail-owner="Анна Ф. · Чипси · хаски">Детали</button>
+                  <button class="btn btn--primary btn--sm" type="button" data-accept-order="№128">Принять</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="feed-card">
+              <span class="avatar feed-card__avatar avatar--violet">МК</span>
+              <div class="feed-card__main">
+                <div class="feed-card__title">Груминг: пудель, стрижка</div>
+                <div class="feed-card__meta">
+                  <span><i class="icon i-pin" aria-hidden="true"></i> ул. Гагарина, 3 · завтра 10:00 · №126</span>
+                  <span><i class="icon i-user" aria-hidden="true"></i> Мария К.</span>
+                </div>
+              </div>
+              <div class="feed-card__side">
+                <span class="feed-card__price">1 500 ₽</span>
+                <div class="feed-card__actions">
+                  <button class="btn btn--secondary btn--sm" type="button" data-feed-detail data-detail-id="№126" data-detail-title="Груминг: пудель, стрижка" data-detail-meta="ул. Гагарина, 3 · завтра 10:00" data-detail-price="1 500 ₽" data-detail-owner="Мария К. · пудель">Детали</button>
+                  <button class="btn btn--primary btn--sm" type="button" data-accept-order="№126">Принять</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="feed-card">
+              <span class="avatar feed-card__avatar avatar--rose">СД</span>
+              <div class="feed-card__main">
+                <div class="feed-card__title">Ветпомощь: кот, осмотр</div>
+                <div class="feed-card__meta">
+                  <span><i class="icon i-pin" aria-hidden="true"></i> ул. Победы, 41 · 16.10, 09:00 · №124</span>
+                  <span><i class="icon i-user" aria-hidden="true"></i> Сергей Д.</span>
+                </div>
+              </div>
+              <div class="feed-card__side">
+                <span class="feed-card__price">1 200 ₽</span>
+                <div class="feed-card__actions">
+                  <button class="btn btn--secondary btn--sm" type="button" data-feed-detail data-detail-id="№124" data-detail-title="Ветпомощь: кот, осмотр" data-detail-meta="ул. Победы, 41 · 16.10, 09:00" data-detail-price="1 200 ₽" data-detail-owner="Сергей Д. · кот">Детали</button>
+                  <button class="btn btn--primary btn--sm" type="button" data-accept-order="№124">Принять</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="catalog-meta"><span>Показано 3 из 12 доступных заказов · обновлено только что</span><span>Приём заказа доступен только верифицированным исполнителям (Б2.2)</span></div>
+        </section>
+
+        <!-- МОИ УСЛУГИ -->
+        <section class="view tint-amber" data-view="services" aria-labelledby="services-title">
+          <div class="view-head">
+            <div>
+              <div class="eyebrow">Б3 · Профиль, услуги и выплаты · Ф9</div>
+              <h1 id="services-title">Мои услуги</h1>
+              <p>Настройте услуги, цену и описание. Включённая услуга сразу появляется в каталоге, изменения цены проходят модерацию.</p>
+            </div>
+            <div class="view-head__actions">
+              <button class="btn btn--primary" type="button" id="add-service" data-open="#service-modal"><i class="icon i-plus" aria-hidden="true"></i> Добавить услугу</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head"><div><h2>Активные и архивные услуги</h2><p>Лимит активных услуг — 5, у вас 2</p></div><span class="badge badge--done">Проверено</span></div>
+            <div class="service-list" id="services-list">
+              <div class="service-row" data-name="Выгул собаки" data-price="500" data-desc="500 ₽/час · до 2 собак" data-category="walk">
+                <span class="service-row__icon" style="--art:#dcebf8;--art-ink:#225f8f"><i class="icon i-paw" aria-hidden="true"></i></span>
+                <div class="service-row__body">
+                  <div class="service-row__title"><span data-field="name">Выгул собаки</span><span class="badge badge--done" data-field="status">Активна</span></div>
+                  <div class="service-row__meta" data-field="desc">500 ₽/час · до 2 собак</div>
+                </div>
+                <div class="service-row__price" data-field="price">500 ₽</div>
+                <div class="service-row__actions">
+                  <button class="btn btn--ghost btn--sm" type="button" data-edit-service>Изменить</button>
+                  <button class="btn btn--ghost btn--sm" type="button" data-archive-service>В архив</button>
+                </div>
+              </div>
+              <div class="service-row" data-name="Груминг" data-price="800" data-desc="от 800 ₽ · стрижка, когти" data-category="grooming">
+                <span class="service-row__icon" style="--art:#fbeccd;--art-ink:#8a641c"><i class="icon i-scissors" aria-hidden="true"></i></span>
+                <div class="service-row__body">
+                  <div class="service-row__title"><span data-field="name">Груминг</span><span class="badge badge--done" data-field="status">Активна</span></div>
+                  <div class="service-row__meta" data-field="desc">от 800 ₽ · стрижка, когти</div>
+                </div>
+                <div class="service-row__price" data-field="price">800 ₽</div>
+                <div class="service-row__actions">
+                  <button class="btn btn--ghost btn--sm" type="button" data-edit-service>Изменить</button>
+                  <button class="btn btn--ghost btn--sm" type="button" data-archive-service>В архив</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel__foot">Изменения цены и описания проверяются модерацией (Б3.4). Включённая услуга видна в каталоге (Ф2). Архивные записи не удаляются.</div>
+          </div>
+
+          <div class="panel panel--amber">
+            <div class="panel__body row">
+              <i class="icon i-alert" style="width:18px;height:18px;color:var(--amber-ink)" aria-hidden="true"></i>
+              <div class="grow"><strong class="small">Почему услуга может не появиться в каталоге?</strong><div class="small muted mt-6">Проверьте цену, категорию и лимит активных услуг. Модерация занимает до 2 часов в рабочее время.</div></div>
+              <button class="btn btn--secondary btn--sm" type="button" data-demo-action="Правила публикации услуг отправлены на email.">Правила</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- БАЛАНС -->
+        <section class="view tint-amber" data-view="balance" aria-labelledby="balance-title">
+          <div class="view-head">
+            <div>
+              <div class="eyebrow">Б3.5, Б3.6 · Выплаты · Ф12</div>
+              <h1 id="balance-title">Баланс и выплаты</h1>
+              <p>Доступный баланс формируется из оплаченных заказов. Вывод средств проходит через платёжный шлюз за 1–3 дня.</p>
+            </div>
+            <div class="view-head__actions">
+              <button class="btn btn--primary" type="button" data-open="#payout-modal"><i class="icon i-wallet" aria-hidden="true"></i> Вывести средства</button>
+            </div>
+          </div>
+
+          <div class="balance-grid">
+            <div class="balance-card">
+              <div>
+                <div class="balance-card__label">Доступно к выводу</div>
+                <div class="balance-card__sum" id="balance-available" data-balance="12400">12 400 ₽</div>
+                <div class="balance-card__hint">Из них 3 200 ₽ — за заказы этой недели</div>
+              </div>
+              <div class="balance-actions">
+                <button class="btn btn--primary" type="button" data-open="#payout-modal">Вывести средства</button>
+                <button class="btn btn--secondary" type="button" data-demo-action="Детализация баланса отправлена на email.">Детализация</button>
+              </div>
+            </div>
+            <div class="info-card">
+              <h3>Условия выплат</h3>
+              <ul class="note-list">
+                <li><i class="icon i-check" aria-hidden="true"></i> Минимальная сумма вывода — 500 ₽.</li>
+                <li><i class="icon i-clock" aria-hidden="true"></i> Обработка платёжным шлюзом — 1–3 рабочих дня.</li>
+                <li><i class="icon i-shield" aria-hidden="true"></i> Вывод доступен после верификации профиля.</li>
+                <li><i class="icon i-card" aria-hidden="true"></i> Реквизиты карты можно изменить в профиле.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head"><div><h2>Последние выплаты</h2><p>История зачислений и заявок</p></div><span class="chip chip--stone">3 операции</span></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Дата</th><th>Сумма</th><th>Статус</th><th>Реквизиты</th></tr></thead>
+                <tbody id="payout-history">
+                  <tr><td>01.10.2026</td><td class="num">8 200 ₽</td><td><span class="badge badge--done">Выплачено</span></td><td>Карта •••• 4242</td></tr>
+                  <tr><td>15.09.2026</td><td class="num">6 400 ₽</td><td><span class="badge badge--wait">В обработке</span></td><td>Карта •••• 4242</td></tr>
+                  <tr><td>01.09.2026</td><td class="num">9 100 ₽</td><td><span class="badge badge--done">Выплачено</span></td><td>Карта •••• 4242</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ПОДДЕРЖКА -->
+        <section class="view tint-green" data-view="support" aria-labelledby="executor-support-title">
+          <div class="view-head">
+            <div>
+              <div class="eyebrow">Б3 · Обращения · Ф7</div>
+              <h1 id="executor-support-title">Поддержка исполнителя</h1>
+              <p>Вопросы по заказам, выплатам и верификации. Поддержка помогает урегулировать спор и зафиксировать обстоятельства.</p>
+            </div>
+          </div>
+          <div class="support-grid">
+            <div class="panel">
+              <div class="panel__head"><h2>Новое обращение</h2><span class="badge badge--neutral">Ф7</span></div>
+              <div class="panel__body">
+                <form class="support-form" id="executor-support-form">
+                  <div class="field"><label for="exec-topic">Тема *</label><select class="select" id="exec-topic" required><option>Вопрос по заказу</option><option>Выплата и баланс</option><option>Верификация</option><option>Спор с владельцем</option><option>Техническая проблема</option></select></div>
+                  <div class="field"><label for="exec-order">Заказ</label><select class="select" id="exec-order"><option>№128 · Выгул собаки</option><option>№126 · Груминг</option><option>Без привязки</option></select></div>
+                  <div class="field full"><label for="exec-message">Сообщение *</label><textarea class="textarea" id="exec-message" placeholder="Опишите ситуацию и приложите детали, если нужно." required></textarea></div>
+                  <div class="field full"><label class="upload"><span class="upload__icon"><i class="icon i-file" aria-hidden="true"></i></span><span><span class="upload__title" data-file-name data-empty-text="Прикрепить фото или документ">Прикрепить фото или документ</span><span class="upload__hint">До 10 МБ · фото, PDF</span></span><input type="file" data-file-input accept=".png,.jpg,.jpeg,.pdf"></label></div>
+                  <div class="full form-actions"><button class="btn btn--primary" type="submit">Отправить</button></div>
+                </form>
+              </div>
+            </div>
+            <div class="side-stack">
+              <div class="panel panel--green">
+                <div class="panel__body">
+                  <div class="section-label">Памятка исполнителя</div>
+                  <ul class="note-list">
+                    <li><i class="icon i-check" aria-hidden="true"></i> Принимайте заказ только если успеваете ко времени.</li>
+                    <li><i class="icon i-check" aria-hidden="true"></i> Отмечайте выполнение сразу после услуги.</li>
+                    <li><i class="icon i-check" aria-hidden="true"></i> При отмене предупредите владельца и поддержку.</li>
+                    <li><i class="icon i-check" aria-hidden="true"></i> Споры старше 5 дней эскалируются автоматически.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel__head"><h2>Контакты</h2></div>
+                <div class="panel__body contact-card">
+                  <div class="contact-line"><i class="icon i-chat" aria-hidden="true"></i><span><strong>Чат поддержки</strong>08:00–22:00 · ответ до 1 часа</span></div>
+                  <div class="contact-line"><i class="icon i-card" aria-hidden="true"></i><span><strong>Выплаты</strong>payouts@petcare.ru</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Верификация -->
+  <div class="modal" id="verify-modal" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel tint-amber" role="dialog" aria-modal="true" aria-labelledby="verify-title">
+      <div class="modal__head">
+        <div><h2 id="verify-title">Верификация исполнителя</h2><p>Ф8 · Б3.1, Б6.2 · проверка документов</p></div>
+        <button class="modal__close" type="button" data-close aria-label="Закрыть"><i class="icon i-x" aria-hidden="true"></i></button>
+      </div>
+      <form class="modal__body" id="verify-form">
+        <div class="form-note form-note--amber"><i class="icon i-shield" aria-hidden="true"></i> Документы видит только служба проверки. Статус обновится в профиле и уведомлениях.</div>
+        <div class="field"><span class="field-label">Паспорт (фото)</span><label class="upload"><span class="upload__icon"><i class="icon i-file" aria-hidden="true"></i></span><span><span class="upload__title" data-file-name data-empty-text="Загрузить фото паспорта">Загрузить фото паспорта</span><span class="upload__hint">JPG, PNG · до 10 МБ</span></span><input type="file" data-file-input accept=".png,.jpg,.jpeg" ></label></div>
+        <div class="field"><span class="field-label">Сертификат или диплом</span><label class="upload"><span class="upload__icon"><i class="icon i-file" aria-hidden="true"></i></span><span><span class="upload__title" data-file-name data-empty-text="Загрузить сертификат">Загрузить сертификат</span><span class="upload__hint">PDF, JPG · до 10 МБ</span></span><input type="file" data-file-input accept=".png,.jpg,.jpeg,.pdf"></label></div>
+        <div class="field"><label for="verify-exp">Опыт работы</label><select class="select" id="verify-exp"><option>1–3 года</option><option>3–5 лет</option><option>более 5 лет</option></select></div>
+        <label class="check"><input type="checkbox" required><span>Подтверждаю достоверность документов и согласие на проверку</span></label>
+        <div class="modal__foot" style="margin:0 -21px -19px">
+          <button class="btn btn--secondary" type="button" data-close>Отмена</button>
+          <button class="btn btn--primary" type="submit">Отправить на проверку</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Услуга -->
+  <div class="modal" id="service-modal" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel tint-amber" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+      <div class="modal__head">
+        <div><h2 id="service-modal-title">Новая услуга</h2><p>Ф9 · Б3.3, Б3.4 · данные услуги</p></div>
+        <button class="modal__close" type="button" data-close aria-label="Закрыть"><i class="icon i-x" aria-hidden="true"></i></button>
+      </div>
+      <form class="modal__body" id="service-form">
+        <div class="form-grid">
+          <div class="field full"><label for="service-name">Название *</label><input class="input" id="service-name" type="text" placeholder="Например, Выгул собаки" required></div>
+          <div class="field"><label for="service-category">Категория</label><select class="select" id="service-category"><option value="walk">Выгул</option><option value="grooming">Груминг</option><option value="training">Дрессировка</option><option value="vet">Ветпомощь</option></select></div>
+          <div class="field"><label for="service-price">Цена, ₽ *</label><input class="input" id="service-price" type="number" min="50" step="1" placeholder="500" required></div>
+          <div class="field full"><label for="service-desc">Описание</label><textarea class="textarea" id="service-desc" placeholder="Что входит в услугу, ограничения, продолжительность…"></textarea></div>
+          <label class="switch full"><input type="checkbox" id="service-active" checked> Показывать услугу в каталоге</label>
+        </div>
+        <div class="form-note"><i class="icon i-alert" aria-hidden="true"></i> Изменения цены и описания проверяются модерацией. Включённая услуга видна в каталоге (Ф2).</div>
+        <div class="modal__foot" style="margin:0 -21px -19px">
+          <button class="btn btn--secondary" type="button" data-close>Отмена</button>
+          <button class="btn btn--primary" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Вывод средств -->
+  <div class="modal" id="payout-modal" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel tint-green" role="dialog" aria-modal="true" aria-labelledby="payout-title">
+      <div class="modal__head">
+        <div><h2 id="payout-title">Вывод средств</h2><p>Ф12 · Б3.6, Б6.1 · платёжный шлюз</p></div>
+        <button class="modal__close" type="button" data-close aria-label="Закрыть"><i class="icon i-x" aria-hidden="true"></i></button>
+      </div>
+      <form class="modal__body" id="payout-form">
+        <div class="gateway-note"><i class="icon i-shield" aria-hidden="true"></i> Выплата на карту •••• 4242. Обработка 1–3 рабочих дня.</div>
+        <div class="field"><label for="payout-amount">Сумма, ₽</label><input class="input" id="payout-amount" type="number" min="500" step="1" placeholder="500" required><p class="hint">Доступно: 12 400 ₽ · минимум 500 ₽</p></div>
+        <div class="field-error" id="payout-error" hidden></div>
+        <div class="pay-method"><i class="icon i-card" aria-hidden="true"></i><span>Карта •••• 4242 · срок 12/27</span><span class="chip chip--green">Основная</span></div>
+        <div class="form-note"><i class="icon i-clock" aria-hidden="true"></i> Заявка будет создана сразу, статус появится в истории выплат.</div>
+        <div class="modal__foot" style="margin:0 -21px -19px">
+          <button class="btn btn--secondary" type="button" data-close>Отмена</button>
+          <button class="btn btn--primary" type="submit">Вывести</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Детали заказа -->
+  <div class="modal" id="feed-detail-modal" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel tint-green" role="dialog" aria-modal="true" aria-labelledby="feed-detail-title">
+      <div class="modal__head">
+        <div><h2 id="feed-detail-title">Детали заказа №128</h2><p>Ф10 · Б2.1 · доступный заказ</p></div>
+        <button class="modal__close" type="button" data-close aria-label="Закрыть"><i class="icon i-x" aria-hidden="true"></i></button>
+      </div>
+      <div class="modal__body">
+        <div class="provider-strip"><span class="provider-strip__icon"><i class="icon i-paw" aria-hidden="true"></i></span><div class="provider-strip__body"><div class="provider-strip__title" id="detail-title">Выгул: хаски Чипси, 2 часа</div><div class="provider-strip__meta" id="detail-meta">ул. Ленина, 15 · сегодня 14:00–16:00</div></div><span class="price" id="detail-price">1 000 ₽</span></div>
+        <div class="summary-line"><span>Владелец и питомец</span><span id="detail-owner">Анна Ф. · Чипси · хаски</span></div>
+        <div class="summary-line"><span>Оплата</span><span>Подтверждена платёжным шлюзом</span></div>
+        <div class="summary-line"><span>Адрес</span><span>ул. Ленина, 15, кв. 3</span></div>
+        <div class="form-note form-note--blue"><i class="icon i-shield" aria-hidden="true"></i> После принятия заказ появится в блоке «Активный заказ». Отмена без предупреждения влияет на рейтинг.</div>
+        <div class="modal__foot" style="margin:0 -21px -19px">
+          <button class="btn btn--secondary" type="button" data-close>Закрыть</button>
+          <button class="btn btn--primary" type="button" id="detail-accept" data-accept-order="№128">Принять заказ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Профиль -->
+  <div class="modal" id="profile-modal" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel tint-green" role="dialog" aria-modal="true" aria-labelledby="exec-profile-title">
+      <div class="modal__head">
+        <div><h2 id="exec-profile-title">Профиль исполнителя</h2><p>Личные данные и реквизиты · Б3</p></div>
+        <button class="modal__close" type="button" data-close aria-label="Закрыть"><i class="icon i-x" aria-hidden="true"></i></button>
+      </div>
+      <form class="modal__body" data-profile-form>
+        <div class="row"><span class="avatar avatar--lg avatar--green">МС</span><div><div class="sidebar__name">Марат Сафин</div><div class="small muted">Исполнитель · рейтинг 4.9 · 67 заказов</div></div><span class="badge badge--wait" style="margin-left:auto">На проверке</span></div>
+        <div class="form-grid">
+          <div class="field"><label for="exec-name">Имя и фамилия</label><input class="input" id="exec-name" value="Марат Сафин"></div>
+          <div class="field"><label for="exec-phone">Телефон</label><input class="input" id="exec-phone" value="+7 987 000-00-00"></div>
+          <div class="field full"><label for="exec-email">Email</label><input class="input" id="exec-email" type="email" value="marat@mail.ru"></div>
+          <div class="field full"><label for="exec-card">Карта для выплат</label><input class="input" id="exec-card" value="•••• •••• •••• 4242"></div>
+        </div>
+        <div class="modal__foot" style="margin:0 -21px -19px"><button class="btn btn--secondary" type="button" data-close>Отмена</button><button class="btn btn--primary" type="submit">Сохранить</button></div>
+      </form>
+    </div>
+  </div>
+
+  <template id="service-row-template">
+    <div class="service-row" data-name="" data-price="" data-desc="" data-category="walk">
+      <span class="service-row__icon" style="--art:#dcebf8;--art-ink:#225f8f"><i class="icon i-paw" aria-hidden="true"></i></span>
+      <div class="service-row__body">
+        <div class="service-row__title"><span data-field="name"></span><span class="badge badge--done" data-field="status">Активна</span></div>
+        <div class="service-row__meta" data-field="desc"></div>
+      </div>
+      <div class="service-row__price" data-field="price"></div>
+      <div class="service-row__actions">
+        <button class="btn btn--ghost btn--sm" type="button" data-edit-service>Изменить</button>
+        <button class="btn btn--ghost btn--sm" type="button" data-archive-service>В архив</button>
+      </div>
+    </div>
+  </template>
+
+  <div class="statusbar" id="statusbar" data-state="success" role="status" aria-live="polite">
+    <div class="statusbar__inner">
+      <span class="statusbar__label">Статусная строка · Б6.5</span>
+      <span class="statusbar__dot" aria-hidden="true"></span>
+      <span class="statusbar__msg" id="status-message">Готово: 3 доступных заказа, верификация на проверке.</span>
+      <div class="statusbar__actions">
+        <button type="button" data-status-retry>Повторить</button>
+        <button type="button" class="statusbar__close" data-status-close aria-label="Скрыть статусную строку"><i class="icon i-x" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</body>
+</html>

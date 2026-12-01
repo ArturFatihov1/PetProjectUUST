@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetCare — вход в личный кабинет</title>
+  <meta name="description" content="PetCare — сервис онлайн-заказа услуг по уходу за домашними животными. Вход в личный кабинет по почте и паролю.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page" data-page="auth">
+  <header class="auth-header">
+    <div class="auth-header__inner">
+      <a class="brand" href="index.html" aria-label="PetCare — на главную">
+        <span class="brand__mark"><i class="icon i-paw" aria-hidden="true"></i></span>
+        <span class="brand__text">
+          <span class="brand__name">PetCare</span>
+          <span class="brand__sub">уход за питомцами</span>
+        </span>
+      </a>
+      <div class="auth-links">
+        <a href="#about">О сервисе</a>
+        <a href="mailto:support@petcare.ru">Помощь</a>
+        <span class="lang-chip">RU <i class="icon i-chevron" aria-hidden="true"></i></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-grid">
+      <section class="auth-brand" id="about" aria-labelledby="auth-brand-title">
+        <i class="icon i-paw auth-brand__paw" aria-hidden="true"></i>
+        <div class="eyebrow">PetCare · личный кабинет</div>
+        <h1 id="auth-brand-title">Забота о питомце — без лишних хлопот</h1>
+        <p class="auth-brand__lead">
+          Выгул, груминг, дрессировка и ветеринарная помощь от проверенных исполнителей.
+          Выберите услугу, оплатите онлайн и следите за заказом в одном месте.
+        </p>
+        <ul class="check-list">
+          <li><span class="tick"><i class="icon i-check" aria-hidden="true"></i></span> Проверенные исполнители</li>
+          <li><span class="tick"><i class="icon i-check" aria-hidden="true"></i></span> Онлайн-оплата и гарантия возврата</li>
+          <li><span class="tick"><i class="icon i-check" aria-hidden="true"></i></span> Поддержка и споры 24/7</li>
+        </ul>
+        <div class="auth-brand__meta">
+          <span><i class="icon i-shield" aria-hidden="true"></i> Безопасная оплата</span>
+          <span><i class="icon i-clock" aria-hidden="true"></i> Ответ поддержки до 1 часа</span>
+        </div>
+        <div class="auth-brand__pet">
+          <span class="avatar">АФ</span>
+          <span>
+            <strong>Анна и Чипси</strong>
+            <small>владелец питомца · хаски, 4 года</small>
+          </span>
+          <span class="chip">2 заказа</span>
+        </div>
+      </section>
+
+      <section class="auth-card" aria-labelledby="auth-card-title">
+        <div class="auth-card__head">
+          <div class="eyebrow">Вход по почте</div>
+          <h2 id="auth-card-title">Личный кабинет</h2>
+          <p class="auth-card__lead">
+            Введите адрес почты и пароль, указанные при регистрации.
+            После входа откроется кабинет с вашими заказами и услугами.
+          </p>
+        </div>
+
+        <div class="auth-notice" id="auth-notice" hidden role="status"></div>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Электронная почта</label>
+            <input
+              class="input"
+              id="login-email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="username"
+              placeholder="anna@petcare.ru"
+              required
+              autofocus
+            >
+          </div>
+
+          <div class="field">
+            <label for="login-password">Пароль</label>
+            <div class="password-field">
+              <input
+                class="input"
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Не короче 8 символов"
+                minlength="8"
+                required
+              >
+              <button class="password-toggle" type="button" id="password-toggle" aria-label="Показать пароль">Показать</button>
+            </div>
+          </div>
+
+          <div class="auth-form__row">
+            <label class="check">
+              <input type="checkbox" id="login-remember" checked>
+              <span>Запомнить меня на 7 дней</span>
+            </label>
+            <a class="auth-link" href="mailto:support@petcare.ru?subject=Восстановление%20пароля%20PetCare">Забыли пароль?</a>
+          </div>
+
+          <div class="auth-error" id="login-error" hidden>
+            <i class="icon i-alert" aria-hidden="true"></i>
+            <span id="login-error-text">Не удалось выполнить вход.</span>
+          </div>
+
+          <button class="btn btn--primary btn--lg btn--block" type="submit" id="login-submit">
+            Войти <i class="icon i-arrow" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <div class="auth-divider">нет учётной записи?</div>
+        <p class="auth-note">
+          Доступ владельца или исполнителя оформляет служба поддержки:
+          <a href="mailto:support@petcare.ru">support@petcare.ru</a>.
+          Пароль не пересылается по почте и хранится только в виде хеша.
+        </p>
+        <div class="auth-benefits" aria-label="Возможности сервиса">
+          <span class="chip chip--blue">Оплата онлайн</span>
+          <span class="chip chip--green">Проверенные исполнители</span>
+          <span class="chip chip--amber">Возврат средств</span>
+          <span class="chip chip--violet">Поддержка 24/7</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="auth-footer">
+    <span>PetCare · учебный микросервисный стенд</span>
+    <span>Вход защищён серверной сессией · срок действия 7 дней</span>
+  </footer>
+
+  <script src="js/session.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>
