@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "macros.html" import tag_row with context %}
+
+{% block title %}{{ event.title }} · Planner{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="Навигационная цепочка">
+    <a href="{{ url_for('web_index') }}">События</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ event.title|truncate(48, True, '…') }}</span>
+</nav>
+
+{% if request.query_params.get('created') %}
+<div class="alert alert-success" role="status">Событие создано и добавлено в планировщик.</div>
+{% endif %}
+{% if request.query_params.get('updated') %}
+<div class="alert alert-success" role="status">Изменения сохранены.</div>
+{% endif %}
+
+<article class="detail">
+    <div class="detail__cover">
+        <span class="event-cover__fallback">{{ event.title[:1]|upper }}</span>
+        {% if event.image %}
+        <img src="{{ event.image }}" alt="{{ event.title }}" onerror="this.remove()">
+        {% endif %}
+        <span class="detail__place">{{ event.location }}</span>
+    </div>
+
+    <div class="detail__layout">
+        <div class="detail__main">
+            {{ tag_row(event.tags) }}
+            <h1>{{ event.title }}</h1>
+            <p class="detail__description">{{ event.description }}</p>
+        </div>
+
+        <aside class="detail__aside">
+            <div class="info-card">
+                <h2>Информация</h2>
+                <dl class="info-list">
+                    <div>
+                        <dt>Место</dt>
+                        <dd>{{ event.location }}</dd>
+                    </div>
+                    <div>
+                        <dt>Создано</dt>
+                        <dd>{{ event.created_at|datefmt }}</dd>
+                    </div>
+                    <div>
+                        <dt>Обновлено</dt>
+                        <dd>{{ event.updated_at|datefmt }}</dd>
+                    </div>
+                    <div>
+                        <dt>Идентификатор</dt>
+                        <dd class="mono">{{ event.id }}</dd>
+                    </div>
+                </dl>
+                <div class="detail__actions">
+                    <a class="btn btn-primary" href="{{ url_for('web_event_edit', event_id=event.id) }}">
+                        Редактировать
+                    </a>
+                    <button class="btn btn-danger-ghost" type="button"
+                            data-open-dialog="delete-dialog">Удалить</button>
+                </div>
+            </div>
+            <a class="back-link" href="{{ url_for('web_index') }}">← Вернуться к списку</a>
+        </aside>
+    </div>
+</article>
+
+<dialog class="confirm-dialog" id="delete-dialog" aria-labelledby="delete-title">
+    <form method="post" action="{{ url_for('web_event_delete', event_id=event.id) }}">
+        <span class="confirm-dialog__icon" aria-hidden="true">!</span>
+        <h2 id="delete-title">Удалить событие?</h2>
+        <p>«{{ event.title }}» будет удалено без возможности восстановления.</p>
+        <div class="confirm-dialog__actions">
+            <button class="btn btn-ghost" type="button" data-close-dialog>Отмена</button>
+            <button class="btn btn-danger" type="submit">Удалить</button>
+        </div>
+    </form>
+</dialog>
+{% endblock %}

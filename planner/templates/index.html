@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% from "macros.html" import event_card, pagination with context %}
+
+{% block title %}События · Planner{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero__content">
+        <span class="eyebrow">Планировщик событий</span>
+        <h1>События, которые<br>стоит посетить</h1>
+        <p class="hero__lead">
+            Встречи, мастерские и конференции в одном месте. Найдите событие по тегу
+            или названию и сохраните его в планировщике.
+        </p>
+        <div class="hero__actions">
+            <a class="btn btn-primary btn-lg" href="{{ url_for('web_event_new') }}">Создать событие</a>
+            <a class="btn btn-ghost btn-lg" href="/docs">Открыть API</a>
+        </div>
+    </div>
+    <div class="hero__stats" aria-label="Статистика">
+        <div class="stat-card">
+            <strong>{{ total }}</strong>
+            <span>всего событий</span>
+        </div>
+        <div class="stat-card">
+            <strong>{{ page }}</strong>
+            <span>текущая страница</span>
+        </div>
+        <div class="stat-card">
+            <strong>{{ pages }}</strong>
+            <span>страниц в списке</span>
+        </div>
+    </div>
+</section>
+
+{% if request.query_params.get('deleted') %}
+<div class="alert alert-success" role="status">Событие удалено из планировщика.</div>
+{% endif %}
+
+<section class="toolbar" aria-label="Фильтры">
+    <form class="filter-form" method="get" action="{{ url_for('web_index') }}">
+        <div class="filter-form__field filter-form__field--wide">
+            <label for="search">Поиск по названию</label>
+            <input id="search" name="search" type="search" value="{{ search }}"
+                   placeholder="Например, FastAPI">
+        </div>
+        <div class="filter-form__field">
+            <label for="tag">Тег</label>
+            <input id="tag" name="tag" value="{{ tag }}" placeholder="python">
+        </div>
+        <div class="filter-form__actions">
+            <button class="btn btn-dark" type="submit">Применить</button>
+            {% if tag or search %}
+            <a class="btn btn-ghost" href="{{ url_for('web_index') }}">Сбросить</a>
+            {% endif %}
+        </div>
+    </form>
+    <div class="toolbar__meta">
+        {% if tag and search %}
+        По тегу <strong>#{{ tag }}</strong> и запросу «{{ search }}»: {{ total }}
+        {% elif tag %}
+        По тегу <strong>#{{ tag }}</strong>: {{ total }}
+        {% elif search %}
+        По запросу «{{ search }}»: {{ total }}
+        {% else %}
+        Всего событий: {{ total }}
+        {% endif %}
+    </div>
+</section>
+
+{% if events %}
+<section class="event-grid">
+    {% for event in events %}{{ event_card(event) }}{% endfor %}
+</section>
+{{ pagination(page, pages, tag, search) }}
+{% else %}
+<section class="empty-state">
+    <div class="empty-state__icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="13" width="44" height="42" rx="8" stroke="currentColor" stroke-width="3"/>
+            <path d="M10 25H54" stroke="currentColor" stroke-width="3"/>
+            <path d="M21 9V18M43 9V18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M23 36H41M23 44H35" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+    </div>
+    <h2>
+        {% if tag or search %}
+        Ничего не найдено
+        {% else %}
+        Пока нет ни одного события
+        {% endif %}
+    </h2>
+    <p>
+        {% if tag or search %}
+        Измените условия поиска или сбросьте фильтры, чтобы увидеть весь список.
+        {% else %}
+        Создайте первое событие, и оно появится на этой странице.
+        {% endif %}
+    </p>
+    {% if tag or search %}
+    <a class="btn btn-ghost" href="{{ url_for('web_index') }}">Сбросить фильтры</a>
+    {% else %}
+    <a class="btn btn-primary" href="{{ url_for('web_event_new') }}">Создать первое событие</a>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}
