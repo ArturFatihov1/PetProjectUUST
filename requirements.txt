@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlmodel
+pydantic[email]
+python-multipart
+httpx
+requests
+pytest
+psycopg[binary]

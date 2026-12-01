@@ -1,0 +1,678 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetCare · Data Studio</title>
+<style>
+  :root {
+    --bg: #0a101d;
+    --panel: #0f1829;
+    --panel-2: #121d31;
+    --line: #1e2c45;
+    --line-soft: #17233a;
+    --text: #d8e2f0;
+    --muted: #8192ab;
+    --dim: #5c6d86;
+    --blue: #6aa8ff;
+    --blue-strong: #3f8dfd;
+    --green: #3ddc97;
+    --amber: #f4c15d;
+    --red: #ff7b7b;
+    --violet: #b79cff;
+    --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+    --ui: "Segoe UI", "Inter", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 13px/1.45 var(--ui);
+    overflow: hidden;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .topbar {
+    height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 18px;
+    background: linear-gradient(180deg, #101b2d 0%, #0d1626 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .brand__mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    display: grid; place-items: center;
+    background: linear-gradient(140deg, #2d7bf4, #6f5cff);
+    color: #fff; font: 700 13px var(--ui); letter-spacing: .02em;
+    box-shadow: 0 3px 12px rgba(61, 140, 253, .35);
+  }
+  .brand__name { font-weight: 650; font-size: 14px; letter-spacing: .01em; }
+  .brand__product { color: var(--muted); font-size: 12.5px; }
+  .topbar__sep { width: 1px; height: 22px; background: var(--line); }
+  .connection { display: flex; align-items: center; gap: 8px; color: #b9c8dc; font: 12px var(--mono); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(61, 220, 151, .12); }
+  .connection .muted { color: var(--dim); }
+  .topbar__spacer { flex: 1; }
+  .badge {
+    border: 1px solid #2a3c5c; background: #122037; color: #9fc3ff;
+    padding: 4px 9px; border-radius: 5px; font: 600 10.5px var(--mono); letter-spacing: .06em;
+  }
+  .icon-btn {
+    height: 30px; padding: 0 12px; border: 1px solid var(--line);
+    background: #121e32; border-radius: 6px; color: #b9c8dc; font-size: 12px;
+  }
+  .icon-btn:hover { border-color: #2c4267; background: #16243c; }
+  .layout { display: grid; grid-template-columns: 302px minmax(0, 1fr); height: calc(100vh - 80px); }
+  .sidebar {
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .sidebar__scroll { flex: 1; overflow: auto; padding: 14px 12px 10px; }
+  .panel-title {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 0 4px 8px; color: #6d7f99; font: 700 10.5px var(--ui);
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  .panel-title .count {
+    background: #17243b; border: 1px solid #243654; border-radius: 10px;
+    padding: 1px 7px; color: #90a6c4; font: 600 10px var(--mono); letter-spacing: 0;
+  }
+  .conn-card {
+    background: linear-gradient(180deg, #132039, #101a2d);
+    border: 1px solid #223656; border-radius: 9px; padding: 12px 13px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+    margin-bottom: 18px;
+  }
+  .conn-card__head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+  .conn-card__db { font: 650 14px var(--mono); color: #e7effb; }
+  .conn-card__tag {
+    margin-left: auto; color: var(--green); font: 600 10px var(--mono);
+    background: rgba(61, 220, 151, .08); border: 1px solid rgba(61, 220, 151, .24);
+    border-radius: 4px; padding: 2px 6px;
+  }
+  .kv { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 5px 8px; font-size: 11.5px; }
+  .kv dt { color: var(--dim); }
+  .kv dd { margin: 0; color: #bac9de; font-family: var(--mono); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pool-note {
+    margin-top: 11px; padding-top: 9px; border-top: 1px solid #1d2e4a;
+    color: #7084a0; font: 10.5px/1.5 var(--mono);
+  }
+  .pool-note b { color: #9fb6d6; font-weight: 600; }
+  .tree { margin-bottom: 14px; }
+  .schema { margin-bottom: 2px; }
+  .schema__row {
+    display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 7px;
+    border-radius: 5px; cursor: pointer; user-select: none; color: #c3d1e4;
+  }
+  .schema__row:hover { background: #15233a; }
+  .schema__row.is-open { background: #14243d; }
+  .chevron { width: 10px; color: #627592; font-size: 9px; transition: transform .12s; }
+  .schema__row.is-open .chevron { transform: rotate(90deg); }
+  .schema__icon { color: #7f9bc2; font-size: 12px; }
+  .schema__name { font: 600 12px var(--mono); }
+  .schema__meta { margin-left: auto; color: #5f7391; font: 10px var(--mono); }
+  .tables { display: none; margin: 1px 0 7px 19px; border-left: 1px solid #1d2b44; padding-left: 6px; }
+  .schema.is-open .tables { display: block; }
+  .table-row {
+    display: flex; align-items: center; gap: 7px; height: 27px; padding: 0 6px;
+    border-radius: 4px; color: #9fb0c8; cursor: pointer; white-space: nowrap;
+  }
+  .table-row:hover { background: #16243a; color: #dbe6f5; }
+  .table-row.is-active { background: #1a2c49; color: #e6effb; }
+  .table-row__icon { color: #5f7da6; font-size: 11px; }
+  .table-row__name { font: 11.5px var(--mono); overflow: hidden; text-overflow: ellipsis; }
+  .table-row__rows { margin-left: auto; color: #5c708c; font: 10px var(--mono); }
+  .sidebar__foot {
+    border-top: 1px solid var(--line); padding: 9px 16px; display: flex;
+    justify-content: space-between; color: #627592; font: 10.5px var(--mono);
+  }
+  .workspace { display: grid; grid-template-rows: 42px 326px minmax(0, 1fr); min-width: 0; min-height: 0; }
+  .tabs {
+    display: flex; align-items: stretch; gap: 2px; background: #0d1626;
+    border-bottom: 1px solid var(--line); padding: 0 10px;
+  }
+  .tab {
+    display: flex; align-items: center; gap: 10px; padding: 0 15px; margin-top: 6px;
+    border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0;
+    color: #8799b3; font: 11.5px var(--mono);
+  }
+  .tab.active { background: var(--panel); border-color: var(--line); color: #dce7f6; }
+  .tab__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+  .tab__x { color: #5c708c; font-size: 14px; margin-left: 4px; }
+  .tab-add { display: grid; place-items: center; width: 30px; color: #5e7390; font-size: 16px; }
+  .tabs__spacer { flex: 1; }
+  .tabs__db { align-self: center; color: #627792; font: 10.5px var(--mono); }
+  .tabs__db b { color: #9db6d6; font-weight: 600; }
+  .editor { display: flex; flex-direction: column; min-height: 0; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .editor__head {
+    height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 14px;
+    border-bottom: 1px solid var(--line-soft); background: #111c2e;
+  }
+  .editor__file { color: #d4e1f2; font: 600 11.5px var(--mono); }
+  .editor__hint { color: #5f7391; font-size: 11px; }
+  .editor__actions { margin-left: auto; display: flex; gap: 7px; }
+  .btn {
+    height: 27px; padding: 0 11px; border-radius: 5px; border: 1px solid #2a3b58;
+    background: #15233a; color: #c4d3e6; font-size: 11.5px;
+  }
+  .btn:hover { background: #1a2b47; }
+  .btn--run {
+    border-color: #2f7f5b; background: linear-gradient(180deg, #1c7a55, #176445);
+    color: #eafff6; font-weight: 600; padding: 0 15px;
+  }
+  .btn--run:hover { background: linear-gradient(180deg, #218c62, #1a7050); }
+  .btn--run:disabled { opacity: .65; cursor: default; }
+  .editor__body { flex: 1; display: flex; min-height: 0; background: #0c1526; }
+  .gutter {
+    width: 47px; padding: 15px 9px 15px 0; text-align: right; color: #40536f;
+    font: 12px/1.72 var(--mono); overflow: hidden; border-right: 1px solid #142137;
+    user-select: none; flex: none;
+  }
+  .code { position: relative; flex: 1; min-width: 0; }
+  .code pre, .code textarea {
+    position: absolute; inset: 0; margin: 0; padding: 15px 18px;
+    font: 12.5px/1.72 var(--mono); white-space: pre; overflow: auto;
+    tab-size: 4; border: 0; outline: none;
+  }
+  .code pre { pointer-events: none; color: #c9d6ea; }
+  .code textarea {
+    background: transparent; color: transparent; caret-color: #eaf2ff;
+    resize: none; -webkit-text-fill-color: transparent;
+  }
+  .code textarea::selection { background: rgba(88, 140, 220, .30); }
+  .tok-k { color: #7fb0ff; font-weight: 600; }
+  .tok-f { color: #c2a4ff; }
+  .tok-s { color: #9cd67d; }
+  .tok-i { color: #f0c674; }
+  .tok-n { color: #f2a36a; }
+  .tok-c { color: #536784; font-style: italic; }
+  .results { display: flex; flex-direction: column; min-height: 0; background: #0d1626; }
+  .results__head {
+    height: 42px; display: flex; align-items: center; gap: 14px; padding: 0 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .rtabs { display: flex; gap: 4px; }
+  .rtab {
+    padding: 5px 10px; border-radius: 4px; color: #778aa6; font-size: 11.5px; cursor: pointer;
+  }
+  .rtab.active { background: #172640; color: #dce8f8; }
+  .results__status { margin-left: auto; display: flex; align-items: center; gap: 9px; font-size: 11.5px; }
+  .ok-mark {
+    width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(61, 220, 151, .13); color: var(--green); font-size: 11px; font-weight: 700;
+    border: 1px solid rgba(61, 220, 151, .35);
+  }
+  .err-mark {
+    width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255, 123, 123, .12); color: var(--red); font-size: 11px; font-weight: 700;
+    border: 1px solid rgba(255, 123, 123, .38);
+  }
+  .status-text { color: #a9e8cc; font-weight: 600; }
+  .status-text.is-error { color: #ffa3a3; }
+  .pill {
+    border: 1px solid #263a5a; background: #132139; border-radius: 4px;
+    padding: 2px 7px; color: #98afcc; font: 10.5px var(--mono);
+  }
+  .results__body { flex: 1; min-height: 0; overflow: auto; }
+  .grid { border-collapse: separate; border-spacing: 0; min-width: 100%; font: 11.5px var(--mono); }
+  .grid thead th {
+    position: sticky; top: 0; z-index: 2; background: #15233a; color: #c9d8ea;
+    text-align: left; font-weight: 600; padding: 7px 13px; border-bottom: 1px solid #293c59;
+    border-right: 1px solid #1d2c45; white-space: nowrap;
+  }
+  .grid thead th .type { display: block; margin-top: 2px; color: #6f86a5; font: 9.5px var(--mono); font-weight: 400; }
+  .grid td { padding: 6px 13px; border-bottom: 1px solid #16233a; border-right: 1px solid #16233a; white-space: nowrap; }
+  .grid tbody tr:nth-child(odd) td { background: #0f1a2c; }
+  .grid tbody tr:nth-child(even) td { background: #111d31; }
+  .grid tbody tr:hover td { background: #172741; }
+  .grid .rownum { color: #4e6483; text-align: right; background: #0d1728 !important; width: 44px; padding-right: 10px; }
+  .grid .num { text-align: right; color: #a8d6ff; }
+  .grid .null { color: #667b96; font-style: italic; }
+  .empty { padding: 34px; color: #667b96; text-align: center; font-size: 12px; }
+  .error-box { margin: 18px; border: 1px solid rgba(255, 123, 123, .35); background: rgba(60, 24, 33, .45); border-radius: 8px; padding: 14px 16px; }
+  .error-box__title { color: #ffb0b0; font-weight: 700; margin-bottom: 7px; font-size: 12px; }
+  .error-box__text { color: #e6b9bf; font: 11.5px/1.6 var(--mono); white-space: pre-wrap; }
+  .messages { padding: 16px 18px; font: 11.5px/1.9 var(--mono); color: #94a9c4; }
+  .messages b { color: #cfe0f3; font-weight: 600; }
+  .messages .ok { color: var(--green); }
+  .plan { margin: 0; padding: 16px 18px; color: #b9cbe2; font: 11.5px/1.7 var(--mono); white-space: pre-wrap; }
+  .results__foot {
+    height: 28px; display: flex; align-items: center; gap: 18px; padding: 0 14px;
+    border-top: 1px solid var(--line); color: #617794; font: 10.5px var(--mono);
+  }
+  .results__foot b { color: #a8bdd8; font-weight: 600; }
+  .results__foot .right { margin-left: auto; display: flex; gap: 16px; }
+  .statusbar {
+    height: 26px; display: flex; align-items: center; gap: 16px; padding: 0 14px;
+    background: #0c1524; border-top: 1px solid var(--line); color: #5f7593; font: 10.5px var(--mono);
+  }
+  .statusbar .green { color: #55d9a0; }
+  .statusbar .right { margin-left: auto; display: flex; gap: 16px; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0b1422; }
+  ::-webkit-scrollbar-thumb { background: #23344f; border-radius: 6px; border: 2px solid #0b1422; }
+  ::-webkit-scrollbar-thumb:hover { background: #2e4567; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand__mark">PC</div>
+    <div><div class="brand__name">PetCare</div><div class="brand__product">Data Studio</div></div>
+  </div>
+  <div class="topbar__sep"></div>
+  <div class="connection">
+    <span class="dot"></span>
+    <span id="top-version">PostgreSQL</span>
+    <span class="muted">·</span>
+    <span id="top-database">petcare</span>
+    <span class="muted">·</span>
+    <span id="top-user">postgres</span><span class="muted">@</span><span id="top-host">127.0.0.1:5433</span>
+  </div>
+  <div class="topbar__spacer"></div>
+  <span class="badge">READ ONLY</span>
+  <button class="icon-btn" id="refresh">Обновить</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar__scroll">
+      <div class="panel-title">Подключение</div>
+      <div class="conn-card">
+        <div class="conn-card__head">
+          <span class="schema__icon">◈</span>
+          <span class="conn-card__db" id="card-db">petcare</span>
+          <span class="conn-card__tag" id="card-version">PostgreSQL</span>
+        </div>
+        <dl class="kv">
+          <dt>Сервер</dt><dd id="card-host">127.0.0.1:5433</dd>
+          <dt>База</dt><dd id="card-database">petcare</dd>
+          <dt>Пользователь</dt><dd id="card-user">postgres</dd>
+          <dt>Кодировка</dt><dd id="card-encoding">UTF8</dd>
+          <dt>Размер</dt><dd id="card-size">—</dd>
+        </dl>
+        <div class="pool-note">
+          Пул: <b id="pool-size">5</b> + <b id="pool-overflow">10</b> · pre_ping<br>
+          recycle <b id="pool-recycle">1800</b> c · timeout <b id="pool-timeout">30</b> c
+        </div>
+      </div>
+
+      <div class="panel-title">Схемы <span class="count" id="schema-count">8</span></div>
+      <div class="tree" id="tree"></div>
+    </div>
+    <div class="sidebar__foot">
+      <span><b id="total-tables">23</b> таблицы</span>
+      <span><b id="total-rows">81</b> строка</span>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <div class="tabs">
+      <div class="tab active"><span class="tab__dot"></span>orders.sql<span class="tab__x">×</span></div>
+      <div class="tab-add">+</div>
+      <div class="tabs__spacer"></div>
+      <div class="tabs__db">База: <b id="tabs-db">petcare</b> · схема: <b id="tabs-schema">orders</b></div>
+    </div>
+
+    <section class="editor">
+      <div class="editor__head">
+        <span class="editor__file">SQL-запрос</span>
+        <span class="editor__hint">Ctrl+Enter — выполнить</span>
+        <div class="editor__actions">
+          <button class="btn" id="clear">Очистить</button>
+          <button class="btn btn--run" id="run">▶ Выполнить</button>
+        </div>
+      </div>
+      <div class="editor__body">
+        <div class="gutter" id="gutter"></div>
+        <div class="code">
+          <pre id="highlight" aria-hidden="true"></pre>
+          <textarea id="sql" spellcheck="false" autocomplete="off">SELECT
+    o.number          AS "Заказ",
+    u.full_name       AS "Владелец",
+    o.status          AS "Статус",
+    o.scheduled_date  AS "Дата",
+    o.total           AS "Сумма, ₽",
+    COUNT(h.id)       AS "Событий"
+FROM orders.orders AS o
+JOIN identity.users AS u ON u.id = o.owner_id
+LEFT JOIN orders.order_status_history AS h ON h.order_id = o.id
+GROUP BY o.id, u.full_name
+ORDER BY o.number;</textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="results__head">
+        <div class="rtabs">
+          <span class="rtab active" data-tab="result">Результат запроса</span>
+          <span class="rtab" data-tab="messages">Сообщения</span>
+          <span class="rtab" data-tab="plan">План</span>
+        </div>
+        <div class="results__status" id="status">
+          <span class="ok-mark">✓</span>
+          <span class="status-text">Запрос выполнен успешно</span>
+          <span class="pill" id="pill-rows">4 строки</span>
+          <span class="pill" id="pill-time">— мс</span>
+        </div>
+      </div>
+      <div class="results__body" id="results-body">
+        <table class="grid" id="grid">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="results__foot">
+        <span>Строк: <b id="row-count">0</b></span>
+        <span>Только чтение · statement_timeout 5 c</span>
+        <span class="right"><span>UTF-8</span><span>READ ONLY</span><span id="foot-db">petcare</span></span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="statusbar">
+  <span class="green">● Подключено</span>
+  <span id="foot-version">PostgreSQL</span>
+  <span id="foot-conn">postgres@127.0.0.1:5433/petcare</span>
+  <span class="right"><span id="foot-schemas">8 схем · 23 таблицы</span><span>SQL</span></span>
+</footer>
+
+<script>
+const DEFAULT_SCHEMA = 'orders';
+const NUMERIC = new Set(['int2', 'int4', 'int8', 'numeric', 'float4', 'float8']);
+
+const els = {
+  tree: document.getElementById('tree'),
+  sql: document.getElementById('sql'),
+  highlight: document.getElementById('highlight'),
+  gutter: document.getElementById('gutter'),
+  grid: document.getElementById('grid'),
+  body: document.getElementById('results-body'),
+  status: document.getElementById('status'),
+  pillRows: document.getElementById('pill-rows'),
+  pillTime: document.getElementById('pill-time'),
+  rowCount: document.getElementById('row-count'),
+  tabsSchema: document.getElementById('tabs-schema'),
+};
+
+let state = { meta: null, schema: DEFAULT_SCHEMA, columns: [], rows: [], plan: '', messages: '' };
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
+const KEYWORDS = 'SELECT|FROM|JOIN|LEFT|RIGHT|INNER|OUTER|FULL|ON|WHERE|GROUP|BY|ORDER|AS|AND|OR|NOT|NULL|IS|IN|DESC|ASC|WITH|DISTINCT|LIMIT|OFFSET|CASE|WHEN|THEN|ELSE|END|HAVING|UNION|ALL|EXISTS|BETWEEN|LIKE|ILIKE';
+const FUNCTIONS = 'COUNT|SUM|AVG|MIN|MAX|COALESCE|NOW|DATE_TRUNC|ROUND|CAST|TO_CHAR|LOWER|UPPER|LENGTH';
+
+function highlightSql(sql) {
+  const pattern = new RegExp(
+    `(--[^\\n]*)|('(?:[^']|'')*')|("(?:[^"]|"")*")|\\b(${KEYWORDS})\\b|\\b(${FUNCTIONS})\\b|\\b(\\d+(?:\\.\\d+)?)\\b`,
+    'gi'
+  );
+  let out = '';
+  let last = 0;
+  for (const match of sql.matchAll(pattern)) {
+    out += escapeHtml(sql.slice(last, match.index));
+    const [text] = match;
+    if (match[1]) out += `<span class="tok-c">${escapeHtml(text)}</span>`;
+    else if (match[2]) out += `<span class="tok-s">${escapeHtml(text)}</span>`;
+    else if (match[3]) out += `<span class="tok-i">${escapeHtml(text)}</span>`;
+    else if (match[4]) out += `<span class="tok-k">${escapeHtml(text)}</span>`;
+    else if (match[5]) out += `<span class="tok-f">${escapeHtml(text)}</span>`;
+    else out += `<span class="tok-n">${escapeHtml(text)}</span>`;
+    last = match.index + text.length;
+  }
+  out += escapeHtml(sql.slice(last));
+  return out;
+}
+
+function syncEditor() {
+  const sql = els.sql.value;
+  els.highlight.innerHTML = highlightSql(sql) + '\n';
+  const lines = sql.split('\n').length;
+  els.gutter.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('<br>');
+}
+
+els.sql.addEventListener('input', syncEditor);
+els.sql.addEventListener('scroll', () => { els.gutter.scrollTop = els.sql.scrollTop; });
+els.sql.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+    event.preventDefault();
+    runQuery();
+  }
+  if (event.key === 'Tab') {
+    event.preventDefault();
+    const start = els.sql.selectionStart;
+    els.sql.setRangeText('    ', start, els.sql.selectionEnd, 'end');
+    syncEditor();
+  }
+});
+
+function renderTree() {
+  const schemas = state.meta ? state.meta.schemas : [];
+  els.tree.innerHTML = schemas.map((schema) => {
+    const open = schema.name === state.schema || schema.name === 'orders';
+    const tables = schema.tables.map((table) => {
+      const active = schema.name === state.schema && table.name === 'orders';
+      return `<div class="table-row${active ? ' is-active' : ''}" data-schema="${schema.name}" data-table="${table.name}">
+        <span class="table-row__icon">▦</span>
+        <span class="table-row__name">${escapeHtml(table.name)}</span>
+        <span class="table-row__rows">${table.rows}</span>
+      </div>`;
+    }).join('');
+    return `<div class="schema${open ? ' is-open' : ''}" data-schema="${schema.name}">
+      <div class="schema__row${open ? ' is-open' : ''}">
+        <span class="chevron">▶</span>
+        <span class="schema__icon">◫</span>
+        <span class="schema__name">${escapeHtml(schema.name)}</span>
+        <span class="schema__meta">${schema.tables.length} / ${schema.rows}</span>
+      </div>
+      <div class="tables">${tables}</div>
+    </div>`;
+  }).join('');
+
+  els.tree.querySelectorAll('.schema__row').forEach((row) => {
+    row.addEventListener('click', () => {
+      const block = row.parentElement;
+      block.classList.toggle('is-open');
+      row.classList.toggle('is-open');
+    });
+  });
+  els.tree.querySelectorAll('.table-row').forEach((row) => {
+    row.addEventListener('click', () => {
+      const schema = row.dataset.schema;
+      const table = row.dataset.table;
+      state.schema = schema;
+      els.tabsSchema.textContent = schema;
+      els.tree.querySelectorAll('.table-row').forEach((item) => item.classList.remove('is-active'));
+      row.classList.add('is-active');
+      els.sql.value = `SELECT *\nFROM "${schema}"."${table}"\nLIMIT 50;`;
+      syncEditor();
+    });
+  });
+}
+
+function renderMeta() {
+  const meta = state.meta;
+  if (!meta) return;
+  const { server, pool, totals } = meta;
+  document.getElementById('top-version').textContent = server.version;
+  document.getElementById('top-database').textContent = server.database;
+  document.getElementById('top-user').textContent = server.user;
+  document.getElementById('top-host').textContent = `${server.host}:${server.port}`;
+  document.getElementById('card-db').textContent = server.database;
+  document.getElementById('card-version').textContent = server.version;
+  document.getElementById('card-host').textContent = `${server.host}:${server.port}`;
+  document.getElementById('card-database').textContent = server.database;
+  document.getElementById('card-user').textContent = server.user;
+  document.getElementById('card-encoding').textContent = server.encoding;
+  document.getElementById('card-size').textContent = server.size;
+  document.getElementById('pool-size').textContent = pool.size;
+  document.getElementById('pool-overflow').textContent = pool.max_overflow;
+  document.getElementById('pool-recycle').textContent = pool.recycle;
+  document.getElementById('pool-timeout').textContent = pool.timeout;
+  document.getElementById('schema-count').textContent = totals.schemas;
+  document.getElementById('total-tables').textContent = totals.tables;
+  document.getElementById('total-rows').textContent = totals.rows;
+  document.getElementById('tabs-db').textContent = server.database;
+  document.getElementById('foot-db').textContent = server.database;
+  document.getElementById('foot-version').textContent = server.version;
+  document.getElementById('foot-conn').textContent = `${server.user}@${server.host}:${server.port}/${server.database}`;
+  document.getElementById('foot-schemas').textContent = `${totals.schemas} схем · ${totals.tables} таблицы`;
+  renderTree();
+}
+
+function showLoading() {
+  setStatus('loading');
+  els.body.innerHTML = '<div class="empty">Выполнение запроса…</div>';
+}
+
+function setStatus(kind, rows, time) {
+  if (kind === 'loading') {
+    els.status.innerHTML = '<span class="ok-mark" style="background:#1b2b46;border-color:#2b4166;color:#8fb4e8">…</span><span class="status-text" style="color:#9fb6d6">Выполняется запрос</span>';
+    return;
+  }
+  if (kind === 'error') {
+    els.status.innerHTML = '<span class="err-mark">!</span><span class="status-text is-error">Ошибка выполнения</span>';
+    els.pillRows.textContent = '0 строк';
+    els.pillTime.textContent = '— мс';
+    els.rowCount.textContent = '0';
+    return;
+  }
+  const word = rows % 10 === 1 && rows % 100 !== 11 ? 'строка' : (rows % 10 >= 2 && rows % 10 <= 4 && (rows % 100 < 10 || rows % 100 >= 20) ? 'строки' : 'строк');
+  els.status.innerHTML = `<span class="ok-mark">✓</span><span class="status-text">Запрос выполнен успешно</span><span class="pill">${rows} ${word}</span><span class="pill">${time} мс</span>`;
+  els.pillRows.textContent = `${rows} ${word}`;
+  els.pillTime.textContent = `${time} мс`;
+  els.rowCount.textContent = rows;
+}
+
+function renderResult(data) {
+  state.columns = data.columns;
+  state.rows = data.rows;
+  state.messages = data;
+  const head = '<tr><th class="rownum">#</th>' + data.columns.map((column) => {
+    return `<th>${escapeHtml(column.name)}<span class="type">${escapeHtml(column.type)}</span></th>`;
+  }).join('') + '</tr>';
+  const body = data.rows.map((row, index) => {
+    const cells = row.map((value, columnIndex) => {
+      const type = data.columns[columnIndex].type;
+      if (value === null) return '<td class="null">NULL</td>';
+      const text = escapeHtml(value);
+      return `<td class="${NUMERIC.has(type) ? 'num' : ''}">${text}</td>`;
+    }).join('');
+    return `<tr><td class="rownum">${index + 1}</td>${cells}</tr>`;
+  }).join('');
+  els.grid.querySelector('thead').innerHTML = head;
+  els.grid.querySelector('tbody').innerHTML = body;
+  els.body.innerHTML = '';
+  els.body.appendChild(els.grid);
+  showTab('result');
+  setStatus('ok', data.row_count, data.duration_ms);
+}
+
+function renderError(message) {
+  els.body.innerHTML = `<div class="error-box"><div class="error-box__title">PostgreSQL вернул ошибку</div><div class="error-box__text">${escapeHtml(message)}</div></div>`;
+  setStatus('error');
+}
+
+function showMessages() {
+  const data = state.messages;
+  const lines = data && data.row_count !== undefined ? `
+    <div><b>Запрос:</b> ${escapeHtml(els.sql.value.trim().split('\n')[0])} …</div>
+    <div><b>Схема:</b> ${escapeHtml(data.schema)}</div>
+    <div><b>Строк получено:</b> ${data.row_count}</div>
+    <div><b>Время выполнения:</b> ${data.duration_ms} мс</div>
+    <div><b>Режим:</b> только чтение, statement_timeout 5000 мс</div>
+    <div class="ok">✓ Транзакция завершена без ошибок</div>` : '<div>Запрос ещё не выполнялся.</div>';
+  els.body.innerHTML = `<div class="messages">${lines}</div>`;
+}
+
+async function loadPlan() {
+  els.body.innerHTML = '<div class="empty">Построение плана запроса…</div>';
+  try {
+    const response = await fetch('/api/db/explain', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sql: els.sql.value, schema_name: state.schema }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || 'Ошибка плана запроса');
+    els.body.innerHTML = `<pre class="plan">${escapeHtml(data.plan.join('\n'))}</pre>`;
+  } catch (error) {
+    els.body.innerHTML = `<div class="error-box"><div class="error-box__title">План недоступен</div><div class="error-box__text">${escapeHtml(error.message)}</div></div>`;
+  }
+}
+
+function showTab(name) {
+  document.querySelectorAll('.rtab').forEach((tab) => tab.classList.toggle('active', tab.dataset.tab === name));
+  if (name === 'result') {
+    els.body.innerHTML = '';
+    els.body.appendChild(els.grid);
+  } else if (name === 'messages') {
+    showMessages();
+  } else if (name === 'plan') {
+    loadPlan();
+  }
+}
+
+document.querySelectorAll('.rtab').forEach((tab) => {
+  tab.addEventListener('click', () => showTab(tab.dataset.tab));
+});
+
+async function runQuery() {
+  showLoading();
+  els.body.innerHTML = '';
+  const started = performance.now();
+  try {
+    const response = await fetch('/api/db/query', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sql: els.sql.value, schema_name: state.schema, limit: 200 }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || 'Ошибка выполнения запроса');
+    renderResult(data);
+  } catch (error) {
+    renderError(error.message);
+  }
+}
+
+document.getElementById('run').addEventListener('click', runQuery);
+document.getElementById('clear').addEventListener('click', () => {
+  els.sql.value = '';
+  syncEditor();
+  els.sql.focus();
+});
+document.getElementById('refresh').addEventListener('click', loadMeta);
+
+async function loadMeta() {
+  try {
+    const response = await fetch('/api/db/meta');
+    if (!response.ok) throw new Error('Метаданные недоступны');
+    state.meta = await response.json();
+    renderMeta();
+    return true;
+  } catch (error) {
+    document.getElementById('top-version').textContent = 'нет подключения';
+    return false;
+  }
+}
+
+(async () => {
+  syncEditor();
+  await loadMeta();
+  await runQuery();
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>
