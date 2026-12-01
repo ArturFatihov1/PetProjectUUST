@@ -1,0 +1,29 @@
+[project]
+name = "planner"
+version = "4.0.0"
+description = "Планировщик событий: структура приложения с компонентами кодовой базы"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "beanie",
+    "motor",
+    "pydantic[email]",
+    "pydantic-settings",
+    "jinja2",
+    "python-multipart",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "httpx",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
