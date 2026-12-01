@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "macros.html" import field with context %}
+
+{% block title %}{{ heading }} · Planner{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="Навигационная цепочка">
+    <a href="{{ url_for('web_index') }}">События</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ heading }}</span>
+</nav>
+
+<section class="form-page">
+    <header class="form-page__header">
+        <span class="eyebrow">{{ eyebrow }}</span>
+        <h1>{{ heading }}</h1>
+        <p>{{ lead }}</p>
+    </header>
+
+    {% if errors.get('form') %}
+    <div class="alert alert-danger" role="alert">{{ errors.get('form') }}</div>
+    {% endif %}
+
+    <form class="event-form" method="post" action="{{ form_action }}" novalidate>
+        <div class="event-form__grid">
+            <div class="event-form__main">
+                {{ field('title', 'Название', values.get('title', ''), errors.get('title'),
+                         placeholder='Например, FastAPI Book Launch', required=True) }}
+                {{ field('location', 'Место проведения', values.get('location', ''), errors.get('location'),
+                         placeholder='Онлайн или адрес площадки', required=True) }}
+                {{ field('image', 'Ссылка на изображение', values.get('image', ''), errors.get('image'),
+                         placeholder='https://example.com/cover.jpg',
+                         help='Если поле пустое, будет использована обложка по умолчанию.') }}
+                {{ field('tags', 'Теги', values.get('tags', ''), errors.get('tags'),
+                         placeholder='python, fastapi, book',
+                         help='Перечислите теги через запятую. Регистр не важен.') }}
+                {{ field('description', 'Описание', values.get('description', ''), errors.get('description'),
+                         type='textarea', rows=7, required=True,
+                         placeholder='Коротко расскажите, о чём событие и кому оно будет полезно.') }}
+            </div>
+
+            <aside class="event-form__aside">
+                <div class="preview-card">
+                    <div class="preview-card__image" id="image-preview">
+                        <span class="event-cover__fallback">P</span>
+                        {% if values.get('image') %}
+                        <img src="{{ values.get('image') }}" alt="" onerror="this.remove()">
+                        {% endif %}
+                    </div>
+                    <h2>Предпросмотр</h2>
+                    <p>Обложка обновится автоматически после ввода ссылки на изображение.</p>
+                    <ul class="preview-card__hints">
+                        <li>Название от 3 до 120 символов.</li>
+                        <li>Описание от 10 до 2000 символов.</li>
+                        <li>Место проведения от 2 до 200 символов.</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <div class="event-form__actions">
+            <button class="btn btn-primary btn-lg" type="submit">{{ submit_label }}</button>
+            <a class="btn btn-ghost btn-lg" href="{{ cancel_url }}">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
