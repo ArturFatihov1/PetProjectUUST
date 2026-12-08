@@ -1,1 +1,32 @@
-uvicorn api:app --host=0.0.0.0 --port=8000 --reload
+# Практическая работа №6
+
+Планировщик событий и Todo-приложение на FastAPI.
+
+Все команды выполняются из корня репозитория.
+
+## Запуск
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Планировщик (из папки `planner`):
+
+```powershell
+cd planner
+..\venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+```
+
+Todo-приложение (из корня, в отдельном терминале):
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn api:app --host 0.0.0.0 --port 8000 --reload
+```
+
+## Адреса
+
+| Сервис | Адрес | Страницы |
+| --- | --- | --- |
+| Планировщик | http://127.0.0.1:8080 | `/docs`, `/event/` |
+| Todo-приложение | http://127.0.0.1:8000 | `/todo`, `/docs` |
