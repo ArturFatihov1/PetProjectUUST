@@ -1,54 +1,34 @@
-Запуск сервера
-==============
+# Практическая работа №7
 
-1. Планировщик (ПЗ №7, подключение к реляционной базе данных SQLite)
----------------------------------------------------------------------
-Код лежит в папке planner/, запускать нужно ОТТУДА: импорты внутри пакета
-абсолютные (from database.connection import conn), поэтому из корня репозитория
-`uvicorn planner.main:app` падает с ModuleNotFoundError: No module named
-'database'.
+Планировщик событий на FastAPI с SQLite и Todo-приложение.
 
-Зависимости стоят в venv/ в корне репозитория (sqlmodel и остальное из
-requirements.txt). Сначала активируйте окружение, иначе `uvicorn` возьмётся из
-глобального Python и упадёт с ModuleNotFoundError: No module named 'sqlmodel':
+Все команды выполняются из корня репозитория.
 
-    cd ..
-    .\venv\Scripts\Activate.ps1
-    cd planner
-    uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+## Запуск
 
-Если PowerShell блокирует активацию скрипта:
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+Планировщик (из папки `planner`):
 
-Можно и без активации — тем же интерпретатором venv:
+```powershell
+cd planner
+..\venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+```
 
-    ..\venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+Todo-приложение (из корня, в отдельном терминале):
 
-или то же самое через точку входа:
+```powershell
+.\venv\Scripts\python.exe -m uvicorn api:app --host 0.0.0.0 --port 8000 --reload
+```
 
-    cd planner
-    ..\venv\Scripts\python.exe main.py
+## Адреса
 
-В PyCharm интерпретатор проекта должен указывать на venv\Scripts\python.exe
-(Settings → Project → Python Interpreter). Тогда терминал IDE активирует venv
-сам, и достаточно короткой команды `uvicorn main:app --port 8080 --reload`.
+| Сервис | Адрес | Страницы |
+| --- | --- | --- |
+| Планировщик | http://127.0.0.1:8080 | `/docs`, `/event/` |
+| Todo-приложение | http://127.0.0.1:8000 | `/todo`, `/docs` |
 
-Файл базы planner.db создаётся автоматически при старте в текущей папке
-(в connection.py путь относительный), поэтому запуск из корня ещё и положит
-базу не туда.
-
-Перед запуском нужны зависимости из requirements.txt:
-
-    pip install -r requirements.txt
-
-Swagger UI: http://localhost:8080/docs
-
-2. Todo-приложение (ПЗ №5, шаблоны Jinja2)
-------------------------------------------
-Это отдельное приложение в корне репозитория (api.py), к планировщику и к базе
-данных отношения не имеет:
-
-    uvicorn api:app --host=0.0.0.0 --port=8000 --reload
-
-http://localhost:8000/
+База SQLite создаётся автоматически в `planner/planner.db`.
