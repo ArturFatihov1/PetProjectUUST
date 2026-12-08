@@ -1,56 +1,35 @@
-Запуск сервера
-==============
+# Практическая работа №10
 
-1. Планировщик (ПЗ №9, структура приложения)
--------------------------------------------
-Код лежит в папке planner/. Приложение разделено на компоненты:
-core/ (конфигурация, логирование, безопасность, исключения),
-models/ (документы Beanie), schemas/ (Pydantic-схемы),
-database/ (подключение и репозитории), services/ (бизнес-логика),
-api/ (зависимости, middleware, маршруты), tests/ (тесты).
+Планировщик событий (FastAPI + MongoDB) с HTML-интерфейсом и Todo-приложение.
 
-Запускать нужно из папки planner, потому что импорты внутри проекта
-абсолютные (from core.config import get_settings), и из корня репозитория
-`uvicorn planner.main:app` завершится ошибкой ModuleNotFoundError: No module
-named 'core'. Это ожидаемое поведение для структуры с корнем в planner/.
+Все команды выполняются из корня репозитория.
 
-Зависимости стоят в venv/ в корне репозитория. Сначала активируйте окружение,
-иначе uvicorn возьмётся из глобального Python и упадёт с
-ModuleNotFoundError: No module named 'beanie':
+## Запуск
 
-    cd ..
-    .\venv\Scripts\Activate.ps1
-    cd planner
-    uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-Если PowerShell блокирует активацию скрипта:
+MongoDB должна быть запущена на `127.0.0.1:27017`; строка подключения задана в `planner/.env`.
 
-    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+Планировщик (из папки `planner`):
 
-Можно и без активации — тем же интерпретатором venv:
+```powershell
+cd planner
+..\venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+```
 
-    ..\venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+Todo-приложение (из корня, в отдельном терминале):
 
-Перед запуском должны быть запущены служба MongoDB и указан DATABASE_URL в
-planner/.env, например:
+```powershell
+.\venv\Scripts\python.exe -m uvicorn api:app --host 0.0.0.0 --port 8000 --reload
+```
 
-    DATABASE_URL=mongodb://127.0.0.1:27017/planner
+## Адреса
 
-Swagger UI: http://localhost:8080/docs
-Проверка состояния: http://localhost:8080/health
-
-Автоматические тесты:
-
-    cd planner
-    ..\venv\Scripts\python.exe -m pytest -v
-
-Тесты используют отдельную базу planner_test и не затрагивают основные данные.
-
-2. Todo-приложение (ПЗ №5, шаблоны Jinja2)
-------------------------------------------
-Это отдельное приложение в корне репозитория (api.py), к планировщику и к базе
-данных отношения не имеет:
-
-    uvicorn api:app --host=0.0.0.0 --port=8000 --reload
-
-http://localhost:8000/
+| Сервис | Адрес | Страницы |
+| --- | --- | --- |
+| Планировщик | http://127.0.0.1:8080 | `/docs`, `/ui`, `/health`, `/event/` |
+| Todo-приложение | http://127.0.0.1:8000 | `/todo`, `/docs` |
+| MongoDB | mongodb://127.0.0.1:27017/planner | база данных |
